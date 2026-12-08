@@ -44,7 +44,7 @@ h1 em{color:var(--gold-lt);font-weight:600}
 .draw{stroke-dasharray:600;animation:draw 1.8s ease-out}
 @keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
 .stats{background:var(--gold);color:var(--navy)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:24px}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding-block:24px}
 .stats b{display:block;font:800 40px/1.1 var(--display)}
 .stats span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .light{background:var(--paper);color:var(--ink)}
@@ -112,6 +112,7 @@ footer h2{color:var(--white);margin-bottom:20px}
   <div><b>4</b><span>Active today</span></div>
   <div><b>2</b><span>Countries · US &amp; India</span></div>
   <div><b>2019</b><span>In business since</span></div>
+  <div><b id="yib">8</b><span>Years in business</span></div>
 </div></div>
 
 <section class="light"><div class="wrap pad" style="padding-bottom:0">
@@ -167,6 +168,8 @@ document.querySelectorAll('#ventures .when').forEach(function(el){
   if(y)out.push(y+(y>1?' yrs':' yr'));out.push(r+(r===1?' mo':' mos'));
   if(out.length)el.textContent+=' · '+out.join(' ');
 });
+var d=new Date(),yib=Math.floor((d.getFullYear()*12+d.getMonth()-2019*12+1)/12);
+document.getElementById('yib').textContent=yib;
 var v=document.getElementById('viewer');
 document.querySelectorAll('.cert').forEach(function(b){b.addEventListener('click',function(){var i=v.querySelector('img');i.src=b.querySelector('img').src;i.alt=b.getAttribute('aria-label').replace('View c','C');v.showModal()})});
 v.addEventListener('click',function(e){if(e.target===v)v.close()});
